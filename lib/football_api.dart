@@ -15,5 +15,6 @@ class FootballApi {
     );
     final response = await http.get(url);
     final data = jsonDecode(response.body);
+    return data['response'];
   }
 }
