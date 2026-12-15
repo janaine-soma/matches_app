@@ -35,6 +35,14 @@ class _MyAppState extends State<MyApp> {
       debugShowCheckedModeBanner: false,
       title: 'My App',
       home: Scaffold(
+        appBar: AppBar(
+          centerTitle: true,
+          title: Text(
+            "Today's Soccer Matches",
+            style: TextStyle(letterSpacing: 2, color: Colors.white)
+          ),
+          backgroundColor: Colors.blueGrey,
+        ),
         body: Column(
           children: [
             Material(
