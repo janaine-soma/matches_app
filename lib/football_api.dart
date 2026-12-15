@@ -1,4 +1,5 @@
 import 'package:http/http.dart' as http;
+import 'dart:convert';
 
 class FootballApi {
   FootballApi();
@@ -13,5 +14,6 @@ class FootballApi {
       },
     );
     final response = await http.get(url);
+    final data = jsonDecode(response.body);
   }
 }
