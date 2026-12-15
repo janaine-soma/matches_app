@@ -1,0 +1,17 @@
+import 'package:http/http.dart' as http;
+
+class FootballApi {
+  FootballApi();
+
+  Future<void> getFixtures(String date, String timezone) async {
+    final url = Uri.https(
+      'v3.football.api-sports.io',
+      '/fixtures',
+      {
+        'date': date,
+        'timezone': timezone
+      },
+    );
+    final response = await http.get(url);
+  }
+}
