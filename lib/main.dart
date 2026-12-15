@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:intl/intl.dart';
-import 'package:http/http.dart' as http;
 import 'package:matches_app/football_api.dart';
-
 
 void main() {
   runApp(const MyApp());
@@ -17,16 +15,24 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  DateTime today = DateTime.now();
-  String get todayAsString => today.toString();
+  DateTime selectedDate = DateTime.now();
   String timeZone = DateTime.now().timeZoneName;
 
+  String get selectedDateAsString =>
+      DateFormat('yyyy-MM-dd').format(selectedDate);
+  List<Map<String, dynamic>> fixtures = [];
 
-  void _onDaySelected(DateTime day, DateTime focusedDay) {
+  void _onDaySelected(DateTime day, DateTime focusedDay) async {
     setState(() {
-      today = day;
+      selectedDate = day;
     });
-
+    final result = await FootballApi().getFixtures(
+      selectedDateAsString,
+      timeZone,
+    );
+    setState(() {
+      fixtures = result;
+    });
   }
 
   @override
@@ -39,7 +45,7 @@ class _MyAppState extends State<MyApp> {
           centerTitle: true,
           title: Text(
             "Today's Soccer Matches",
-            style: TextStyle(letterSpacing: 2, color: Colors.white)
+            style: TextStyle(letterSpacing: 2, color: Colors.white),
           ),
           backgroundColor: Colors.blueGrey,
         ),
@@ -52,9 +58,9 @@ class _MyAppState extends State<MyApp> {
                   titleCentered: true,
                 ),
                 availableGestures: AvailableGestures.all,
-                selectedDayPredicate: ((day) => isSameDay(day, today)),
-                focusedDay: today,
-                firstDay: DateTime(2026, 1, 1),
+                selectedDayPredicate: ((day) => isSameDay(day, selectedDate)),
+                focusedDay: selectedDate,
+                firstDay: DateTime(2000, 1, 1),
                 lastDay: DateTime(2036, 1, 1),
                 onDaySelected: _onDaySelected,
               ),
@@ -63,7 +69,7 @@ class _MyAppState extends State<MyApp> {
               child: Padding(
                 padding: const EdgeInsets.all(10.0),
                 child: Text(
-                  'Events for ${DateFormat('MMMM d, yyyy').format(today)}',
+                  'Events for ${DateFormat('MMMM d, yyyy').format(selectedDate)}',
                 ),
               ),
             ),
