@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:matches_app/game_card.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:intl/intl.dart';
 import 'package:matches_app/football_api.dart';
@@ -73,6 +74,7 @@ class _MyAppState extends State<MyApp> {
                 ),
               ),
             ),
+            const GameCard(teamHome: 'Eintracht', teamAway: 'Borussia', matchTime: '19:00', leagueName: 'Bundesliga',)
           ],
         ),
       ),
