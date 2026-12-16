@@ -21,19 +21,9 @@ class GameCard extends StatelessWidget {
       color: Colors.amber,
       child: Column(
         children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Text(matchTime),
-          ),
-          Row(
-            mainAxisAlignment: .center,
-            children: [
-              Text(teamHome),
-              Text(' vs. '),
-              Text(teamAway),
-            ],
-          ),
-          Text(leagueName)
+          Row(children: [Text(matchTime)]),
+          Row(children: [Text(teamHome), Text(' vs. '), Text(teamAway)]),
+          Row(children: [Text(leagueName)],)
         ],
       ),
     );
