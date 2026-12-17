@@ -66,14 +66,18 @@ class _MyAppState extends State<MyApp> {
                 onDaySelected: _onDaySelected,
               ),
             ),
-            Card(
+            SizedBox(height: 10,),
+            Container(
+              width: double.infinity,
+              color: Colors.black12,
               child: Padding(
-                padding: const EdgeInsets.all(10.0),
+                padding: const EdgeInsets.all(20.0),
                 child: Text(
                   'Events for ${DateFormat('MMMM d, yyyy').format(selectedDate)}',
-                ),
+                textAlign: TextAlign.center,style: TextStyle(fontWeight: FontWeight.w600),),
               ),
             ),
+            const SizedBox(height: 30,),
             const GameCard(teamHome: 'Eintracht', teamAway: 'Borussia', matchTime: '19:00', leagueName: 'Bundesliga',)
           ],
         ),

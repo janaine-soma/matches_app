@@ -11,20 +11,32 @@ class GameCard extends StatelessWidget {
     required this.teamHome,
     required this.teamAway,
     required this.matchTime,
-    required this.leagueName
+    required this.leagueName,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.all(8),
-      color: Colors.amber,
-      child: Column(
-        children: [
-          Row(children: [Text(matchTime)]),
-          Row(children: [Text(teamHome), Text(' vs. '), Text(teamAway)]),
-          Row(children: [Text(leagueName)],)
-        ],
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20,30,20,30),
+        child: Row(
+          children: [
+            Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(teamHome),
+                  Text(teamAway)]),
+            //VerticalDivider( width: 20, thickness: 3, color: Colors.lightBlueAccent,),
+            SizedBox(width: 150),
+            Column(
+              crossAxisAlignment: .end,
+              children: [
+                Text(matchTime, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12)),
+                Text(leagueName, style: const TextStyle(fontSize: 12)),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
