@@ -78,7 +78,22 @@ class _MyAppState extends State<MyApp> {
               ),
             ),
             const SizedBox(height: 30,),
-            const GameCard(teamHome: 'Eintracht', teamAway: 'Borussia', matchTime: '19:00', leagueName: 'Bundesliga',)
+            const GameCard(
+              teamHomeLogo: 'assets/images/2.jpg',
+              teamHome: 'Eintracht',
+              teamAwayLogo: 'assets/images/2.jpg',
+              teamAway: 'Borussia',
+              matchTime: '19:00',
+              leagueName: 'Bundesliga'
+            ),
+            const SizedBox(height: 30,),
+    const GameCard(
+    teamHomeLogo: 'assets/images/2.jpg',
+    teamHome: 'Bayern',
+    teamAwayLogo: 'assets/images/2.jpg',
+    teamAway: 'Bremen',
+    matchTime: '14:00',
+    leagueName: 'Bundesliga')
           ],
         ),
       ),
